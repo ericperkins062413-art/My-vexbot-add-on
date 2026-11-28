@@ -39,3 +39,8 @@ Any bot with a mining or gear job also gets `Survival.java` (bots with no job ar
 - Combat: fights any hostile mob it can see, equipping its best sword/axe first.
 - Pickup: collects nearby dropped items (mob loot, overflow drops).
 Bots can still die (creepers, cave falls, big groups). A dead bot's job resumes after it respawns, but its gear is lost.
+
+## Commands
+`/vexfinder <team>` opens the menu (op level 2). `/vexfinder <team> autogear` starts auto gear.
+The original `/vexbot team <team> finder|autogear` form is registered too, but `/vexfinder` always
+works because VexBot can't clash with it.
