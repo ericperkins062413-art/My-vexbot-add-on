@@ -2,6 +2,8 @@ name: Build mod
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +21,10 @@ jobs:
         with:
           name: vexbot-finder-jar
           path: build/libs/*.jar
+      - name: Publish release with the jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" build/libs/vexbot-finder-1.0.0.jar \
+            --title "VexBot Finder (build ${{ github.run_number }})" \
+            --notes "Put this jar in your server's mods folder next to VexBot and Fabric API."
