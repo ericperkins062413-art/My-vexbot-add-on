@@ -21,7 +21,7 @@ public final class FinderCommand {
                                 .suggests((ctx, b) -> CommandSource.suggestMatching(
                                         TeamBots.teamNames(ctx.getSource().getServer()), b))
                                 .then(CommandManager.literal("autogear")
-                                        .requires(src -> src.hasPermissionLevel(2))
+                                        .requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                                         .executes(ctx -> {
                                             String team = StringArgumentType.getString(ctx, "team");
                                             List<ServerPlayerEntity> bots = TeamBots.botsOf(ctx.getSource().getServer(), team);
@@ -37,7 +37,7 @@ public final class FinderCommand {
                                         })
                                 )
                                 .then(CommandManager.literal("finder")
-                                        .requires(src -> src.hasPermissionLevel(2))
+                                        .requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                                         .executes(ctx -> {
                                             ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
                                             String team = StringArgumentType.getString(ctx, "team");

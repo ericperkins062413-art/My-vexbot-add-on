@@ -81,7 +81,7 @@ public final class FinderManager {
     }
 
     private static void tickBot(ServerPlayerEntity bot, Job job) {
-        ServerWorld world = bot.getServerWorld();
+        ServerWorld world = bot.getEntityWorld();
 
         if (Survival.tick(bot, world)) return; // lava, drowning, food, mobs come first
 
@@ -118,7 +118,7 @@ public final class FinderManager {
     }
 
     private static void explore(ServerPlayerEntity bot, ServerWorld world, Job job) {
-        Vec3d here = bot.getPos();
+        Vec3d here = bot.getEntityPos();
         if (job.waypoint == null || here.distanceTo(Vec3d.ofCenter(job.waypoint)) < 3) {
             double ang = RNG.nextDouble() * Math.PI * 2;
             double dist = 24 + RNG.nextInt(16);
@@ -135,8 +135,8 @@ public final class FinderManager {
 
     /** Steps toward the target, breaking whatever solid block is in the way. */
     private static void moveToward(ServerPlayerEntity bot, ServerWorld world, Vec3d target, Job job) {
-        Vec3d dir = target.subtract(bot.getPos()).normalize().multiply(STEP);
-        Vec3d next = bot.getPos().add(dir);
+        Vec3d dir = target.subtract(bot.getEntityPos()).normalize().multiply(STEP);
+        Vec3d next = bot.getEntityPos().add(dir);
         BlockPos feet = BlockPos.ofFloored(next);
         Survival.plugLava(bot, world, feet);
         Survival.plugLava(bot, world, feet.up());

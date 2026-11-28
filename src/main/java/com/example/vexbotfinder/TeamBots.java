@@ -32,12 +32,8 @@ public final class TeamBots {
         return out;
     }
 
-    /** Bots are fake players: no real network connection. Swap for VexBot's own check if it has one. */
+    /** Every online member of the team counts as a bot, so only put your bots on this team. */
     public static boolean isBot(ServerPlayerEntity p) {
-        return p.networkHandler == null
-                || p.networkHandler.getConnection() == null
-                || !p.networkHandler.getConnection().isOpen()
-                || p.networkHandler.getConnection().getAddress() == null
-                || p.networkHandler.getClass() != net.minecraft.server.network.ServerPlayNetworkHandler.class;
+        return true;
     }
 }

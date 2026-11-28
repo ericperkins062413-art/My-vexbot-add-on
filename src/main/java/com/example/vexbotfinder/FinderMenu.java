@@ -102,7 +102,7 @@ public class FinderMenu extends GenericContainerScreenHandler {
             int idx = page * PAGE_SIZE + slot;
             if (idx < shown.size()) {
                 Block b = shown.get(idx);
-                FinderManager.start(viewer.getServer(), team, b, mode);
+                FinderManager.start(viewer.getEntityWorld().getServer(), team, b, mode);
                 viewer.sendMessage(Text.literal("Team " + team + " is now " +
                         (mode == FinderManager.Mode.MINE ? "mining " : "grinding ") + b.getName().getString()), false);
                 viewer.closeHandledScreen();
@@ -116,13 +116,13 @@ public class FinderMenu extends GenericContainerScreenHandler {
             case 47 -> { oresOnly = true; page = 0; }
             case 48 -> { oresOnly = false; page = 0; }
             case 51 -> {
-                GearBrain.start(viewer.getServer(), team);
+                GearBrain.start(viewer.getEntityWorld().getServer(), team);
                 viewer.sendMessage(Text.literal("Team " + team + " is now gearing up on its own (wood > stone > iron > diamond)."), false);
                 viewer.closeHandledScreen();
                 return;
             }
             case 49 -> {
-                FinderManager.stop(viewer.getServer(), team);
+                FinderManager.stop(viewer.getEntityWorld().getServer(), team);
                 viewer.sendMessage(Text.literal("Stopped team " + team), false);
                 viewer.closeHandledScreen();
                 return;

@@ -151,7 +151,7 @@ public final class Survival {
         bot.lookAt(EntityAnchorArgumentType.EntityAnchor.EYES, target.getEyePos());
         double dist = bot.distanceTo(target);
         if (dist > 2.8) {
-            nudge(bot, target.getPos().subtract(bot.getPos()).normalize().multiply(0.35));
+            nudge(bot, target.getEntityPos().subtract(bot.getEntityPos()).normalize().multiply(0.35));
         } else if (bot.getAttackCooldownProgress(0.5f) >= 0.95f) {
             bot.attack(target);
             bot.swingHand(Hand.MAIN_HAND);
@@ -187,7 +187,7 @@ public final class Survival {
     }
 
     private static void nudge(ServerPlayerEntity bot, Vec3d delta) {
-        Vec3d p = bot.getPos().add(delta);
+        Vec3d p = bot.getEntityPos().add(delta);
         bot.setVelocity(Vec3d.ZERO);
         bot.fallDistance = 0;
         bot.refreshPositionAndAngles(p.x, p.y, p.z, bot.getYaw(), bot.getPitch());
