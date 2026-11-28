@@ -5,7 +5,7 @@
   "name": "VexBot Finder",
   "description": "Addon for VexBot: /vexbot team <team> finder opens a menu of every ore and block so the team's bots mine or grind it.",
   "authors": ["You"],
-  "environment": "server",
+  "environment": "*",
   "entrypoints": {
     "main": ["com.example.vexbotfinder.VexbotFinderMod"]
   },
